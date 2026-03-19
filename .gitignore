@@ -105,3 +105,6 @@ Icon?
 
 # Test project
 /test_project/ 
+
+# Local cf-cli runtime metadata (generated during manual testing)
+/.cf/

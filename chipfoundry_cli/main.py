@@ -3387,11 +3387,14 @@ def verify(test, project_root, sim, list_tests, run_all, tag, dry_run):
             return
     
     project_json_path = project_root_path / '.cf' / 'project.json'
-    
-    # Get project type (needed for openframe flag)
-    with open(project_json_path, 'r') as f:
-        project_data = json.load(f)
-    project_type = project_data.get('project', {}).get('type', 'digital')
+
+    # Get project type (needed for openframe flag).
+    # For --list, project.json may not exist yet; default to digital.
+    project_type = 'digital'
+    if project_json_path.exists():
+        with open(project_json_path, 'r') as f:
+            project_data = json.load(f)
+        project_type = project_data.get('project', {}).get('type', 'digital')
     
     # Check if GPIO configuration exists (skip check if just listing tests or openframe)
     if not list_tests:

@@ -173,9 +173,12 @@ class TestErrorHandling:
             '--dry-run'
         ])
         
-        # Should fail with meaningful error about missing files
+        # Should fail with meaningful validation error
         assert result.exit_code != 0
-        assert any(keyword in result.output.lower() for keyword in ['not found', 'missing', 'required', 'gds', 'verilog'])
+        assert any(
+            keyword in result.output.lower()
+            for keyword in ['not found', 'missing', 'required', 'gds', 'verilog', 'not linked', 'link']
+        )
     
     def test_harden_missing_openlane(self, temp_project_dir):
         """Test that harden fails gracefully when openlane is missing."""

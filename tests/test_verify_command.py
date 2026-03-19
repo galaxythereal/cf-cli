@@ -60,6 +60,18 @@ class TestVerifyCommand:
         # Command returns 0; with no cocotb dir it prints a message, with cocotb it lists tests
         assert result.exit_code == 0
         assert 'cocotb' in result.output.lower() or 'list' in result.output.lower()
+
+    def test_verify_list_without_project_json(self, temp_project_dir):
+        """Regression: --list should not crash when .cf/project.json is absent."""
+        runner = CliRunner()
+        result = runner.invoke(main, [
+            'verify',
+            '--project-root', temp_project_dir,
+            '--list'
+        ])
+
+        assert result.exit_code == 0
+        assert 'cocotb' in result.output.lower() or 'list' in result.output.lower()
     
     def test_verify_with_test(self, temp_project_dir):
         """Test verify command with test argument."""
